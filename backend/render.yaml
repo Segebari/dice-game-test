@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dice-game-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: JWT_SECRET
+        sync: false # Tells Render to let you type this manually in the dashboard
+      - key: SUPABASE_URL
+        sync: false # Add your Supabase project URL here via Render dashboard
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false # Add your secret service role key here via Render dashboard
